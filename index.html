@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Gesture 3D — Block &amp; Text System</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="app">
+
+  <!-- Three.js mounts here. Starts empty/black — no pre-placed objects. -->
+  <div id="scene-container"></div>
+
+  <!-- Hidden video source feeding MediaPipe -->
+  <video id="input-video" playsinline></video>
+
+  <!-- Small mirrored preview with hand-tracking overlay -->
+  <div id="video-wrap">
+    <canvas id="overlay-canvas"></canvas>
+    <div class="label">Hand Tracking</div>
+  </div>
+
+  <!-- Mode toggle -->
+  <div id="mode-toggle-wrap">
+    <button id="mode-toggle-btn" type="button" aria-pressed="false">
+      <span id="mode-toggle-icon">▦</span>
+      <span id="mode-toggle-label">Block Mode</span>
+    </button>
+  </div>
+
+  <!-- Minimal status HUD -->
+  <div id="hud">
+    <div class="hud-row">
+      <span class="hud-label"><span id="cam-dot" class="status-dot"></span>Camera</span>
+      <span id="cam-status" class="hud-value">Starting…</span>
+    </div>
+    <div class="hud-row">
+      <span class="hud-label"><span id="hand-dot" class="status-dot"></span>Hand</span>
+      <span id="hand-status" class="hud-value">Not detected</span>
+    </div>
+    <div id="gesture-badge">—</div>
+  </div>
+
+  <div id="instructions">
+    <div id="instructions-block">
+      <div class="row"><b>Pinch</b><span>Spawn block</span></div>
+      <div class="row"><b>Open palm ↑</b><span>Place block</span></div>
+      <div class="row"><b>Fist</b><span>Select &amp; drag</span></div>
+    </div>
+    <div id="instructions-text" style="display:none;">
+      <div class="row"><b>Index finger</b><span>Write in air</span></div>
+      <div class="row"><b>Fist</b><span>Select &amp; drag text</span></div>
+    </div>
+  </div>
+
+  <div id="error-banner"></div>
+
+  <div id="loading-overlay">
+    <div class="spinner"></div>
+    <div id="loading-text">Requesting camera access…</div>
+  </div>
+
+</div>
+
+<!-- MediaPipe (CDN, global-script build — not npm/ES modules) -->
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+
+<!-- Three.js via importmap (ES modules) -->
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="module" src="main.js"></script>
+<script type="module" src="blockmode.js"></script>
+<script type="module" src="hands.js"></script>
+<script type="module" src="interaction.js"></script>
+<script type="module" src="scene.js"></script>
+<script type="module" src="textmode.js"></script>
+
+</body>
+</html>
